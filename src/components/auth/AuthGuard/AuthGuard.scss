@@ -1,0 +1,8 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.auth-guard-loading {
+  @include flex-center;
+  height: 100vh;
+  color: $blue-600;
+}

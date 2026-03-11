@@ -1,0 +1,15 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/mixins' as *;
+
+.contact-detail {
+  &__loading {
+    @include flex-center;
+    height: 100%;
+    color: $blue-600;
+  }
+
+  &__header-actions {
+    display: flex;
+    gap: $space-2;
+  }
+}

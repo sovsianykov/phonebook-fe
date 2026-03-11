@@ -1,0 +1,31 @@
+@use '../../../styles/variables' as *;
+
+.profile-card {
+  border-radius: $radius-xl;
+  border: 1px solid $gray-200;
+  background-color: $color-white;
+  padding: $space-6;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__email {
+    margin-top: $space-3;
+    font-size: $text-lg;
+    font-weight: $font-semibold;
+    color: $gray-900;
+  }
+
+  &__id {
+    font-size: $text-base;
+    color: $gray-600;
+    margin: 0;
+  }
+
+  &__actions {
+    margin-top: $space-6;
+  }
+}

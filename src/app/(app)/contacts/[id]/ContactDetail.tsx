@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/layout/PageContainer";
+import "./ContactDetail.scss";
 
 export function ContactDetail() {
   const params = useParams<{ id: string }>();
@@ -36,8 +37,8 @@ export function ContactDetail() {
 
   if (loading || !currentContact) {
     return (
-      <div className="flex h-full items-center justify-center">
-        <Spinner className="h-8 w-8 text-blue-600" />
+      <div className="contact-detail__loading">
+        <Spinner size="lg" color="blue" />
       </div>
     );
   }
@@ -47,7 +48,7 @@ export function ContactDetail() {
       <Header
         title="Contact"
         actions={
-          <div className="flex gap-2">
+          <div className="contact-detail__header-actions">
             <Link href={`/contacts/${id}/edit`}>
               <Button variant="secondary">Edit</Button>
             </Link>
@@ -57,7 +58,7 @@ export function ContactDetail() {
           </div>
         }
       />
-      <PageContainer className="max-w-lg">
+      <PageContainer narrow>
         <ContactInfo contact={currentContact} />
       </PageContainer>
     </>

@@ -1,0 +1,34 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.auth-layout {
+  min-height: 100dvh;
+  @include gradient-purple;
+
+  &__spacer {
+    padding-top: $space-28;
+
+    @include sm {
+      padding-top: $space-36;
+    }
+  }
+
+  &__card {
+    min-height: calc(100dvh - 7rem);
+    border-radius: $radius-2rem $radius-2rem 0 0;
+    background-color: $color-white;
+    padding: $space-10 $space-6;
+
+    @include sm {
+      min-height: calc(100dvh - 9rem);
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  &__content {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 24rem;
+  }
+}

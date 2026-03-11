@@ -1,0 +1,39 @@
+@use '../../../styles/variables' as *;
+
+.register-form {
+  &__title {
+    margin-bottom: $space-10;
+    text-align: center;
+    font-size: $text-3xl;
+    font-weight: $font-bold;
+    letter-spacing: $tracking-tight;
+    color: $gray-900;
+  }
+
+  &__fields {
+    > * + * {
+      margin-top: $space-6;
+    }
+  }
+
+  &__submit {
+    margin-top: $space-4;
+  }
+
+  &__footer {
+    margin-top: $space-8;
+    text-align: center;
+    font-size: $text-base;
+    color: $gray-600;
+  }
+
+  &__link {
+    font-weight: $font-semibold;
+    color: $violet-600;
+    text-decoration: none;
+
+    &:hover {
+      color: $violet-700;
+    }
+  }
+}

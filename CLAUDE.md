@@ -17,7 +17,7 @@ Contact List PWA frontend built with Next.js 16, React 19, and TypeScript. Backe
 
 - **Framework:** Next.js 16 with App Router (`src/app/`)
 - **State:** Zustand for global state, React Hook Form + Zod for forms
-- **Styling:** Tailwind CSS v4 (via PostCSS plugin)
+- **Styling:** SCSS with BEM naming (sass ^1.98.0). Shared tokens in `src/styles/_variables.scss` and `src/styles/_mixins.scss`
 - **Optimization:** React Compiler enabled (`next.config.ts`)
 - **Fonts:** Geist Sans and Geist Mono (loaded in root layout)
 

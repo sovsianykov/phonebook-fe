@@ -6,6 +6,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/layout/PageContainer";
+import "./ProfileView.scss";
 
 export function ProfileView() {
   const router = useRouter();
@@ -21,15 +22,15 @@ export function ProfileView() {
   return (
     <>
       <Header title="Profile" />
-      <PageContainer className="max-w-lg">
-        <div className="rounded-xl border border-gray-200 bg-white p-6">
-          <div className="flex flex-col items-center">
+      <PageContainer narrow>
+        <div className="profile-card">
+          <div className="profile-card__header">
             <Avatar name={user.email} size="lg" />
-            <h2 className="mt-3 text-lg font-semibold text-gray-900">{user.email}</h2>
-            <p className="text-base text-gray-600">User ID: {user.id}</p>
+            <h2 className="profile-card__email">{user.email}</h2>
+            <p className="profile-card__id">User ID: {user.id}</p>
           </div>
-          <div className="mt-6">
-            <Button variant="danger" onClick={handleLogout} className="w-full">
+          <div className="profile-card__actions">
+            <Button variant="danger" onClick={handleLogout} fullWidth>
               Sign Out
             </Button>
           </div>

@@ -1,0 +1,70 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.sidebar {
+  display: none;
+
+  @include md {
+    display: flex;
+    width: 15rem;
+    flex-direction: column;
+    border-right: 1px solid $gray-200;
+    background-color: $color-white;
+  }
+
+  &__header {
+    display: flex;
+    height: 3.5rem;
+    align-items: center;
+    border-bottom: 1px solid $gray-200;
+    padding: 0 $space-4;
+  }
+
+  &__brand {
+    font-size: $text-lg;
+    font-weight: $font-semibold;
+    color: $gray-900;
+    text-decoration: none;
+  }
+
+  &__nav {
+    flex: 1;
+    padding: $space-3;
+
+    > * + * {
+      margin-top: $space-1;
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    border-radius: $radius-lg;
+    padding: $space-2 $space-3;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    text-decoration: none;
+    color: $gray-600;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      background-color: $gray-100;
+      color: $gray-900;
+    }
+
+    &--active {
+      background-color: $blue-50;
+      color: $blue-700;
+
+      &:hover {
+        background-color: $blue-50;
+        color: $blue-700;
+      }
+    }
+  }
+
+  &__icon {
+    // icon span
+  }
+}

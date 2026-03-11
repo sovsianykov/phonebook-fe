@@ -1,0 +1,23 @@
+@use '../../../styles/variables' as *;
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  border-radius: $radius-xl;
+  padding: $space-3 $space-4;
+  font-size: $text-base;
+  margin-bottom: $space-6;
+
+  &--error {
+    background-color: $red-50;
+    border: 1px solid $red-100;
+    color: $red-700;
+  }
+
+  &__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+}

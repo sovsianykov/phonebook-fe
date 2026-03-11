@@ -1,0 +1,14 @@
+@use '../../styles/variables' as *;
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  background-color: $gray-50;
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}

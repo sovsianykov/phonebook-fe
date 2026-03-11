@@ -21,7 +21,7 @@ export function ContactNewForm() {
   return (
     <>
       <Header title="New Contact" />
-      <PageContainer className="max-w-lg">
+      <PageContainer narrow>
         <ContactForm onSubmit={onSubmit} submitLabel="Create Contact" loading={loading} />
       </PageContainer>
     </>

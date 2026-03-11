@@ -1,0 +1,39 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  border-radius: $radius-lg;
+  border: 1px solid $gray-200;
+  background-color: $color-white;
+  padding: $space-4;
+  transition: background-color $transition-fast;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    background-color: $gray-50;
+  }
+
+  &__info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__name {
+    @include truncate;
+    font-size: $text-base;
+    font-weight: $font-medium;
+    color: $gray-900;
+    margin: 0;
+  }
+
+  &__phone {
+    @include truncate;
+    font-size: $text-sm;
+    color: $gray-600;
+    margin: 0;
+  }
+}

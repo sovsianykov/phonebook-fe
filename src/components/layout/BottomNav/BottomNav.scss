@@ -1,0 +1,61 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  border-top: 1px solid $gray-200;
+  background-color: $color-white;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  @include md {
+    display: none;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: $space-3 0;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-2 $space-4;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    text-decoration: none;
+    color: $gray-600;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $gray-800;
+    }
+
+    &--active {
+      color: $blue-600;
+
+      &:hover {
+        color: $blue-600;
+      }
+    }
+  }
+
+  &__icon {
+    font-size: $text-2xl;
+  }
+
+  &__indicator {
+    margin-top: $space-0-5;
+    height: 0.25rem;
+    width: 1.5rem;
+    border-radius: $radius-full;
+    background-color: $blue-600;
+  }
+}

@@ -1,0 +1,107 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.input {
+  &__label {
+    display: block;
+    margin-bottom: $space-1;
+    font-size: $text-base;
+    font-weight: $font-semibold;
+    color: $gray-800;
+  }
+
+  &__field-wrapper {
+    position: relative;
+  }
+
+  &__icon {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $gray-400;
+  }
+
+  // Default variant
+  &__field {
+    display: block;
+    width: 100%;
+    border-radius: $radius-xl;
+    border: 1px solid $gray-200;
+    background-color: $gray-50;
+    padding: $space-3 $space-4;
+    font-size: $text-base;
+    color: $gray-900;
+    box-shadow: $shadow-sm;
+    transition: border-color $transition-fast, background-color $transition-fast, box-shadow $transition-fast;
+    font-family: inherit;
+
+    &::placeholder {
+      color: $gray-500;
+    }
+
+    &:focus {
+      border-color: $blue-500;
+      background-color: $color-white;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($blue-500, 0.2);
+    }
+
+    &--error {
+      border-color: $red-400;
+      background-color: $red-50;
+
+      &:focus {
+        border-color: $red-500;
+        box-shadow: 0 0 0 2px rgba($red-500, 0.2);
+      }
+    }
+  }
+
+  // Underline variant
+  &__field--underline {
+    border: none;
+    border-bottom: 1px solid $gray-200;
+    border-radius: 0;
+    background: transparent;
+    padding: $space-2-5 0;
+    box-shadow: none;
+
+    &:focus {
+      border-color: $violet-500;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    &.input__field--has-icon {
+      padding-left: $space-8;
+    }
+
+    &.input__field--error {
+      border-color: $red-400;
+      background: transparent;
+
+      &:focus {
+        border-color: $red-500;
+        box-shadow: none;
+      }
+    }
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    margin-top: $space-1;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    color: $red-600;
+  }
+
+  &__error-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,105 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.button {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  border-radius: $radius-xl;
+  padding: $space-3-5 $space-4;
+  font-size: $text-base;
+  font-weight: $font-semibold;
+  min-height: 48px;
+  border: none;
+  transition: all $transition-fast;
+  font-family: inherit;
+
+  @include focus-ring;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  // --- Variants ---
+  &--primary {
+    background-color: $blue-600;
+    color: $color-white;
+    box-shadow: $shadow-blue-md;
+
+    &:hover {
+      background-color: $blue-700;
+      box-shadow: $shadow-blue-lg;
+    }
+
+    @include focus-ring($blue-500);
+  }
+
+  &--secondary {
+    background-color: $gray-100;
+    color: $gray-800;
+
+    &:hover {
+      background-color: $gray-200;
+    }
+
+    @include focus-ring($gray-400);
+  }
+
+  &--danger {
+    background-color: $red-600;
+    color: $color-white;
+    box-shadow: $shadow-red-md;
+
+    &:hover {
+      background-color: $red-700;
+    }
+
+    @include focus-ring($red-500);
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $gray-600;
+
+    &:hover {
+      background-color: $gray-100;
+    }
+
+    @include focus-ring($gray-400);
+  }
+
+  &--purple {
+    @include gradient-purple;
+    color: $color-white;
+    box-shadow: $shadow-violet-md;
+
+    &:hover {
+      background: linear-gradient(to right, $violet-700, $fuchsia-600);
+      box-shadow: $shadow-violet-lg;
+    }
+
+    @include focus-ring($violet-500);
+  }
+
+  // --- Modifiers ---
+  &--full-width {
+    width: 100%;
+  }
+
+  &--rounded {
+    border-radius: $radius-full;
+  }
+
+  // --- Elements ---
+  &__spinner {
+    width: 1rem;
+    height: 1rem;
+  }
+}

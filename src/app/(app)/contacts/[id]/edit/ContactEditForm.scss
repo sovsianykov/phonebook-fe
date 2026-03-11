@@ -1,0 +1,8 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.contact-edit-loading {
+  @include flex-center;
+  height: 100%;
+  color: $blue-600;
+}

@@ -11,6 +11,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/layout/PageContainer";
+import "./ContactList.scss";
 
 export function ContactList() {
   const { contacts, loading, fetchContacts, searchContacts } = useContactStore();
@@ -30,13 +31,13 @@ export function ContactList() {
       <Header
         title="Contacts"
         actions={
-          <Link href="/contacts/new" className="hidden md:block">
+          <Link href="/contacts/new" className="contact-list__add-desktop">
             <Button>Add Contact</Button>
           </Link>
         }
       />
       <PageContainer>
-        <div className="mb-4">
+        <div className="contact-list__search">
           <Input
             placeholder="Search contacts..."
             value={query}
@@ -46,8 +47,8 @@ export function ContactList() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-12">
-            <Spinner className="h-8 w-8 text-blue-600" />
+          <div className="contact-list__loading">
+            <Spinner size="lg" color="blue" />
           </div>
         ) : contacts.length === 0 ? (
           <EmptyState
@@ -66,7 +67,7 @@ export function ContactList() {
             }
           />
         ) : (
-          <div className="space-y-2">
+          <div className="contact-list__grid">
             {contacts.map((contact) => (
               <ContactCard key={contact.id} contact={contact} />
             ))}

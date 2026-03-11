@@ -19,7 +19,6 @@
     "zustand": "^5.0.11"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -28,7 +27,6 @@
     "eslint-config-next": "16.1.6",
     "sass": "^1.98.0",
     "sharp": "^0.34.5",
-    "tailwindcss": "^4",
     "typescript": "^5"
   }
 }

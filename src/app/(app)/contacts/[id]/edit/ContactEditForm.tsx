@@ -8,6 +8,7 @@ import type { ContactFormData } from "@/schemas/contact";
 import { Spinner } from "@/components/ui/Spinner";
 import { Header } from "@/components/layout/Header";
 import { PageContainer } from "@/components/layout/PageContainer";
+import "./ContactEditForm.scss";
 
 export function ContactEditForm() {
   const params = useParams<{ id: string }>();
@@ -31,8 +32,8 @@ export function ContactEditForm() {
 
   if (loading || !currentContact) {
     return (
-      <div className="flex h-full items-center justify-center">
-        <Spinner className="h-8 w-8 text-blue-600" />
+      <div className="contact-edit-loading">
+        <Spinner size="lg" color="blue" />
       </div>
     );
   }
@@ -40,7 +41,7 @@ export function ContactEditForm() {
   return (
     <>
       <Header title="Edit Contact" />
-      <PageContainer className="max-w-lg">
+      <PageContainer narrow>
         <ContactForm
           defaultValues={{
             name: currentContact.name,

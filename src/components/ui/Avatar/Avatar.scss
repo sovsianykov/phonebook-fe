@@ -1,0 +1,39 @@
+@use '../../../styles/variables' as *;
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  font-weight: $font-medium;
+  color: $color-white;
+
+  // Sizes
+  &--sm {
+    width: 2rem;
+    height: 2rem;
+    font-size: $text-xs;
+  }
+
+  &--md {
+    width: 3rem;
+    height: 3rem;
+    font-size: $text-base;
+  }
+
+  &--lg {
+    width: 4rem;
+    height: 4rem;
+    font-size: $text-xl;
+  }
+
+  // Colors
+  &--blue   { background-color: $blue-500; }
+  &--green  { background-color: $green-500; }
+  &--purple { background-color: $purple-500; }
+  &--orange { background-color: $orange-500; }
+  &--pink   { background-color: $pink-500; }
+  &--teal   { background-color: $teal-500; }
+  &--indigo { background-color: $indigo-500; }
+  &--rose   { background-color: $rose-500; }
+}
