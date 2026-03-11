@@ -11,8 +11,8 @@ function InfoRow({ label, value, href }: { label: string; value?: string; href?:
   if (!value) return null;
   return (
     <div className="py-3">
-      <dt className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</dt>
-      <dd className="mt-1 text-sm text-gray-900">
+      <dt className="text-sm font-medium uppercase tracking-wide text-gray-600">{label}</dt>
+      <dd className="mt-1 text-base text-gray-900">
         {href ? (
           <a href={href} className="text-blue-600 hover:underline">
             {value}

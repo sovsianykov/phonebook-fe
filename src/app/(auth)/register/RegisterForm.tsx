@@ -9,6 +9,24 @@ import { useAuthStore } from "@/stores/authStore";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 
+const EmailIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+  </svg>
+);
+
+const LockIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+  </svg>
+);
+
+const ShieldIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+  </svg>
+);
+
 export function RegisterForm() {
   const router = useRouter();
   const { register: registerUser, loading, error, clearError } = useAuthStore();
@@ -30,19 +48,13 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white px-6 py-8 shadow-xl shadow-gray-200/60 sm:px-10 sm:py-10">
-      <div className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 shadow-lg shadow-blue-600/30">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="h-7 w-7">
-            <path d="M6.25 6.375a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0ZM3.25 19.125a7.125 7.125 0 0 1 14.25 0v.003l-.001.119a.75.75 0 0 1-.363.63 13.067 13.067 0 0 1-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 0 1-.364-.63l-.001-.122ZM19.75 7.5a.75.75 0 0 0-1.5 0v2.25H16a.75.75 0 0 0 0 1.5h2.25v2.25a.75.75 0 0 0 1.5 0v-2.25H22a.75.75 0 0 0 0-1.5h-2.25V7.5Z" />
-          </svg>
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900">Create your account</h1>
-        <p className="mt-1.5 text-sm text-gray-500">Get started with Phonebook for free</p>
-      </div>
+    <div>
+      <h1 className="mb-10 text-center text-3xl font-bold tracking-tight text-gray-900">
+        Sign Up
+      </h1>
 
       {error && (
-        <div role="alert" className="mb-6 flex items-center gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mb-6 flex items-center gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-base text-red-700">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5 shrink-0">
             <path fillRule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clipRule="evenodd" />
           </svg>
@@ -50,41 +62,47 @@ export function RegisterForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <Input
+          variant="underline"
+          icon={EmailIcon}
           label="Email"
           type="email"
-          placeholder="you@example.com"
+          placeholder="Type your email"
           autoComplete="email"
           {...register("email")}
           error={errors.email?.message}
         />
         <Input
+          variant="underline"
+          icon={LockIcon}
           label="Password"
           type="password"
-          placeholder="••••••"
+          placeholder="Type your password"
           autoComplete="new-password"
           {...register("password")}
           error={errors.password?.message}
         />
         <Input
+          variant="underline"
+          icon={ShieldIcon}
           label="Confirm Password"
           type="password"
-          placeholder="••••••"
+          placeholder="Confirm your password"
           autoComplete="new-password"
           {...register("confirmPassword")}
           error={errors.confirmPassword?.message}
         />
-        <Button type="submit" loading={loading} className="mt-2 w-full">
-          Create Account
+        <Button type="submit" variant="purple" loading={loading} className="mt-4 w-full rounded-full">
+          SIGN UP
         </Button>
       </form>
 
-      <div className="mt-8 border-t border-gray-100 pt-6 text-center">
-        <p className="text-sm text-gray-500">
+      <div className="mt-8 text-center">
+        <p className="text-base text-gray-600">
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-blue-600 hover:text-blue-700">
-            Sign in
+          <Link href="/login" className="font-semibold text-violet-600 hover:text-violet-700">
+            Sign In
           </Link>
         </p>
       </div>

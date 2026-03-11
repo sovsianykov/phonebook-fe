@@ -9,6 +9,18 @@ import { useAuthStore } from "@/stores/authStore";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 
+const UserIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+  </svg>
+);
+
+const LockIcon = (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+  </svg>
+);
+
 export function LoginForm() {
   const router = useRouter();
   const { login, loading, error, clearError } = useAuthStore();
@@ -30,19 +42,13 @@ export function LoginForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white px-6 py-8 shadow-xl shadow-gray-200/60 sm:px-10 sm:py-10">
-      <div className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 shadow-lg shadow-blue-600/30">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="h-7 w-7">
-            <path fillRule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clipRule="evenodd" />
-          </svg>
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900">Welcome back</h1>
-        <p className="mt-1.5 text-sm text-gray-500">Sign in to your Phonebook account</p>
-      </div>
+    <div>
+      <h1 className="mb-10 text-center text-3xl font-bold tracking-tight text-gray-900">
+        Login
+      </h1>
 
       {error && (
-        <div role="alert" className="mb-6 flex items-center gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mb-6 flex items-center gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-base text-red-700">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5 shrink-0">
             <path fillRule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clipRule="evenodd" />
           </svg>
@@ -50,33 +56,44 @@ export function LoginForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <Input
-          label="Email"
+          variant="underline"
+          icon={UserIcon}
+          label="Username"
           type="email"
-          placeholder="you@example.com"
+          placeholder="Type your username"
           autoComplete="email"
           {...register("email")}
           error={errors.email?.message}
         />
-        <Input
-          label="Password"
-          type="password"
-          placeholder="••••••"
-          autoComplete="current-password"
-          {...register("password")}
-          error={errors.password?.message}
-        />
-        <Button type="submit" loading={loading} className="mt-2 w-full">
-          Sign In
+        <div>
+          <Input
+            variant="underline"
+            icon={LockIcon}
+            label="Password"
+            type="password"
+            placeholder="Type your password"
+            autoComplete="current-password"
+            {...register("password")}
+            error={errors.password?.message}
+          />
+          <div className="mt-2 text-right">
+            <Link href="#" className="text-sm text-gray-600 hover:text-violet-600 transition-colors">
+              Forgot password?
+            </Link>
+          </div>
+        </div>
+        <Button type="submit" variant="purple" loading={loading} className="mt-4 w-full rounded-full">
+          LOGIN
         </Button>
       </form>
 
-      <div className="mt-8 border-t border-gray-100 pt-6 text-center">
-        <p className="text-sm text-gray-500">
+      <div className="mt-8 text-center">
+        <p className="text-base text-gray-600">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="font-semibold text-blue-600 hover:text-blue-700">
-            Create one
+          <Link href="/register" className="font-semibold text-violet-600 hover:text-violet-700">
+            Sign Up
           </Link>
         </p>
       </div>

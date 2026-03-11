@@ -26,7 +26,7 @@ export function ProfileView() {
           <div className="flex flex-col items-center">
             <Avatar name={user.email} size="lg" />
             <h2 className="mt-3 text-lg font-semibold text-gray-900">{user.email}</h2>
-            <p className="text-sm text-gray-500">User ID: {user.id}</p>
+            <p className="text-base text-gray-600">User ID: {user.id}</p>
           </div>
           <div className="mt-6">
             <Button variant="danger" onClick={handleLogout} className="w-full">
